@@ -30,15 +30,39 @@ Old text can be recovered with `git show HEAD:content/candor.md` and `git show H
 ## 4. CANDOR-era text still in the repo (does not render)
 
 - `docs/README.md` and `docs/Novel Systems.html` (the original design handoff) describe CANDOR, PAD, and "published". They were left unchanged as a historical archive.
-- `static/images/candor_courtroom.jpg` and `docs/candor_courtroom.jpg` keep the old filename, as instructed. As a result, `grep -ril candor` also matches the image path in `content/def.md` and `layouts/index.html`. Renaming the image would remove these matches.
+- `static/images/candor_courtroom.jpg` and `docs/candor_courtroom.jpg` keep the old filename, as instructed. No template or content file references the image any more (see section 7).
 
 ## 5. Other decisions for Sam
 
 - **Old About file deleted.** `content/about/_index.md` never rendered because `hugo.toml` disables the `section` page kind. It held a different bio ("Principal Engineer", education list, prior roles). It was replaced by `content/about.md`, which carries the Home Founder text verbatim. Recover the old text with `git show HEAD:content/about/_index.md`.
-- **Founder text and numerals.** The verbatim Founder text says "seven industries over fifteen years". It was kept verbatim. Change it to "7 industries over 15 years" if the numerals rule should apply.
 - **Unrendered leftovers.** `content/applications/`, `content/contact/`, `content/ip-portfolio/`, `content/technology/`, `data/capabilities.yaml`, and `data/domains.yaml` are never built. `content/contact/_index.md` lists a different email address. Decide whether to delete them.
 - **Contact email mismatch.** `hugo.toml` `params.contact` uses a different address than the nav mailto (sam@novelsystems.me). No layout reads `params.contact`.
 - **README is out of date.** It describes a `themes/novelsystems/` theme, a dark color scheme, and EB Garamond. None of these exist.
-- **Mobile hero overflow.** The hero `.lede` paragraph is wider than a 390 px phone screen. This existed before the reorganization. The hero was kept as is.
-- **No Home link in the nav.** The logo is not linked to `/`. Pages reach Home through the "← Index" back link.
-- **Footer markup is duplicated.** It is copied in 4 layouts. A shared footer partial would remove the copies.
+
+## 6. Visual redesign: open items
+
+- **Mockup placeholder omitted.** The mockup's DEF block had the line "[CONFIRM STATUS LINE]" under the MIT license and repository line. It is not rendered. Supply the status line if one should appear.
+- **Mockup placeholder replaced.** The mockup's "[Headshot placeholder]" box is replaced by `static/images/sam_ryan_headshot.jpg`.
+- **Repository line is now a link.** In the mockup, the Home DEF repository line was plain text. On the site it links to the repository URL. The text is unchanged.
+- **DDR page needs a content update.** The `/ddr/` page copy still describes the older applications (drone detection, radar augmentation, maritime search and rescue). The new Home DDR block describes radar cueing. The page copy was not changed.
+- **Numerals in mockup copy.** The Home founder text from the mockup says "seven industries over fifteen years". The About page has the same words. Both were kept as written. Change them to "7 industries over 15 years" if the numerals rule should apply.
+- **About page repeats the name.** The About page shows "Samuel C. Ryan." as the page heading and "Samuel C. Ryan" again above the role. Both come from the earlier layout. Copy was not changed.
+- **Unused front matter.** `content/ddr.md` still has `figCaption` ("Polarized SWIR Return · 1550 nm"). It was the caption for the removed header image. No layout reads it.
+- **Folio labels.** "Folio 2 · DEF Arbitration" and "Folio 3 · DDR" now show as a small label above each page title. They were the header image captions. Decide whether to keep them.
+- **README is further out of date.** It lists `novel_systems_mark.png` as the header logo. The header now uses `logo_teal.png`.
+
+## 7. Unused static files (not deleted)
+
+No template, content, data or CSS file references these:
+
+- `static/images/hero_bird.jpg` (old Home hero)
+- `static/images/ddr_laser.jpg` (old DDR card and page header)
+- `static/images/candor_courtroom.jpg` (old DEF card and page header)
+- `static/images/novel_systems_mark.png` (old header logo)
+- `static/images/novel_systems_logo.png` (old logo master)
+- `static/images/laser_background.jpg`
+- `static/images/novel_systems_banner.png`
+- `static/images/novel_systems_banner2.png`
+- `static/img/banner.png`
+- `static/images/portfolio/` (2 files)
+- `static/images/technology/` (7 files)

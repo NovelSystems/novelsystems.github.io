@@ -6,136 +6,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {{ partial "head.html" . }}
 <link rel="stylesheet" href="/css/main.css">
-<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
 {{ partial "header.html" . }}
 
 <!-- Hero -->
-<section class="hero">
-  <div class="hero-plate">
-    <img src="/images/hero_bird.jpg" alt="">
-    <div class="plate-meta">
-      <span>2026</span>
-    </div>
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1 class="headline">Novel Systems <span class="headline-accent">Engineering.</span></h1>
+    <p class="tagline">The gaps between what existing technology can do and what the world actually needs.</p>
   </div>
-
-  <div class="wrap">
-    <div class="hero-band">
-      <div>
-        <div class="eyebrow">Independent Innovation</div>
-        <h1 class="headline">Novel Systems<br><em>Engineering.</em></h1>
-      </div>
-      <p class="lede">The gaps between what existing technology can do and what the world actually needs.</p>
-    </div>
-    <div class="hero-foot">
-      <span><span class="marker"></span>Wilsonville, Oregon · LLC · Established 2026</span>
-      <span>novelsystems.me</span>
-    </div>
+  <div class="hero-panel">
+    <img src="/images/logo_cream.png" alt="" width="1195" height="656">
   </div>
 </section>
 
-<!-- About -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-num">§ 1 &nbsp; On the Work</div>
-      <h2 class="section-title">Problems worth solving.</h2>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-aside">
-        Solving Problems<br>Making Tools<br>Helping People
-      </div>
-      <div class="about-body">
-        <p class="dropcap">Novel Systems Engineering is Samuel C. Ryan's independent research workshop, focused on new problems in a changing world.</p>
-      </div>
-      <div class="about-aside">
-        Patent pending<br>Available for review
-      </div>
-    </div>
-  </div>
+<!-- Statement -->
+<section class="statement">
+  <p>Novel Systems Engineering is Samuel C. Ryan's independent research workshop, focused on new problems in a changing world.</p>
 </section>
 
-<!-- Projects -->
-<section class="section" id="projects" style="padding-top: 24px;">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-num">§ 2 &nbsp; Projects</div>
-      <h2 class="section-title">Two threads, independent.</h2>
-    </div>
-
-    <!-- DEF Arbitration -->
-    <article class="project">
-      <div>
-        <div class="proj-numeral">1.</div>
-        <div class="proj-meta">
-          License · MIT
-        </div>
-      </div>
-      <div class="proj-body">
-        <div class="proj-image">
-          <img src="/images/candor_courtroom.jpg" alt="">
-          <div class="proj-image-cap">DEF Arbitration</div>
-        </div>
-        <div class="proj-text">
-          <h3>DEF Arbitration</h3>
-          <p class="abstract">DEF Arbitration is a prompt-level skill that reduces sycophancy.</p>
-          <a href="/def/" class="proj-cta">Read more →</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- DDR -->
-    <article class="project">
-      <div>
-        <div class="proj-numeral">2.</div>
-        <div class="proj-meta">
-          Sensor · SWIR LiDAR<br>
-          Polarimetric · 2026
-        </div>
-        <span class="proj-tag">Utility · Pending</span>
-      </div>
-      <div class="proj-body">
-        <div class="proj-image">
-          <img src="/images/ddr_laser.jpg" alt="">
-          <div class="proj-image-cap">DDR · Polarized SWIR Return</div>
-        </div>
-        <div class="proj-text">
-          <h3>DDR</h3>
-          <div class="expansion">Differential Depolarization Response</div>
-          <p class="abstract">DDR classifies targets by material composition. Shape and motion are not factors.</p>
-          <p class="summary">When a pulsed SWIR laser illuminates a surface, the return signal depolarizes at a rate that depends on material structure. The asymmetry between horizontal and vertical polarization states is a physically grounded material signature, stable across target geometries and viewing angles.</p>
-          <a href="/ddr/" class="proj-cta">Read more →</a>
-        </div>
-      </div>
-    </article>
+<!-- DEF Arbitration -->
+<article class="block" id="def">
+  {{ partial "fig-def.html" . }}
+  <div class="block-text">
+    <h2>DEF Arbitration</h2>
+    <div class="block-sub">A blind council for contested questions.</div>
+    <p>Two debaters argue from fixed philosophical positions. A blind arbiter picks the most defensible answer. The aim is to reduce sycophancy in language models.</p>
+    <p class="block-note">MIT license. <a href="https://github.com/NovelSystems/def-arbitration-skill">github.com/NovelSystems/def-arbitration-skill</a></p>
+    <a href="/def/" class="cta">Read more →</a>
   </div>
-</section>
+</article>
+
+<!-- DDR -->
+<article class="block block-reverse" id="ddr">
+  {{ partial "fig-ddr.html" . }}
+  <div class="block-text">
+    <h2>DDR</h2>
+    <div class="block-sub">Differential Depolarization Response</div>
+    <p>Radar reports where a contact is. It does not report what the contact is made of. DDR adds that. It points a short-wave infrared sensor at each radar contact and returns a material confidence score.</p>
+    <p>The goal is to separate a carbon fiber drone from a bird without changing the radar or the operator display.</p>
+    <p class="block-note">Utility patent application pending. Pre-prototype: performance is predicted from physics and not yet measured.</p>
+    <a href="/ddr/" class="cta">Read more →</a>
+  </div>
+</article>
 
 <!-- Founder -->
-<section class="section" id="founder">
-  <div class="wrap">
-    <a href="/about/" class="proj-cta">About the founder →</a>
+<section class="founder" id="about">
+  <img class="founder-photo" src="/images/sam_ryan_headshot.jpg" alt="Samuel C. Ryan" width="200" height="240">
+  <div class="founder-text">
+    <h2>Samuel C. Ryan</h2>
+    <div class="founder-role">Founder &amp; Principal Investigator</div>
+    <p>A systems engineer and inventor based in Wilsonville, Oregon. He holds an M.S. in Semiconductor Process Engineering from the University of Oregon and has designed instrumentation systems across seven industries over fifteen years, including work at FLIR Systems and ESS Tech.</p>
+    <a href="/about/" class="cta">About →</a>
   </div>
 </section>
 
-<!-- Footer -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-label">Affiliation</div>
-      <p class="foot-callout">
-        Sam Ryan also serves as Executive Director of <strong>The Birthmark Standard Foundation</strong>, a nonprofit developing photo authentication standards using camera sensor fingerprints. <a href="https://birthmarkstandard.org">birthmarkstandard.org →</a>
-      </p>
-      <div class="foot-meta">
-        Novel Systems<br>Engineering LLC<br>
-        <span style="color: var(--ink-4);">© 2026</span>
-      </div>
-    </div>
-  </div>
-</footer>
+{{ partial "footer.html" . }}
 
 </body>
 </html>

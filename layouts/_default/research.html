@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {{ partial "head.html" . }}
 <link rel="stylesheet" href="/css/main.css">
-<link rel="icon" href="/favicon.ico">
 </head>
 <body>
 
@@ -26,28 +25,25 @@
   {{- if not (in $statuses .status) }}{{ errorf "data/research.yaml: %q has unknown status %q" .title .status }}{{ end }}
 {{- end }}
 
-<!-- Research -->
-<section class="section" id="research">
-  <div class="wrap">
+<main class="page" id="research">
+  <div class="page-col">
     <a href="/" class="back-link">← Index</a>
-    <div class="section-head">
-      <div class="section-num">{{ .Title }}</div>
-      <h2 class="section-title">{{ .Title }}.</h2>
-    </div>
+    <div class="page-label">{{ .Title }}</div>
+    <h1 class="page-title">{{ .Title }}.</h1>
 
-    <div class="codex-content">
+    <div class="prose">
       {{- range $groups }}
       {{- $label := .label }}
       {{- with where $entries "type" .type }}
       <h2>{{ $label }}</h2>
       {{- range . }}
-      <p>
+      <p class="entry">
         {{- with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .url }}</a>{{ end }}
-        <br><span class="proj-tag">{{ .status }}</span>
+        <br><span class="tag">{{ .status }}</span>
         {{- with .date }}
           {{- $d := cond (eq (len .) 7) (printf "%s-01" .) . }}
           {{- $fmt := cond (eq (len .) 7) "January 2006" "January 2, 2006" }}
-        <span class="proj-tag">{{ (time.AsTime $d).Format $fmt }}</span>
+        <span class="tag">{{ (time.AsTime $d).Format $fmt }}</span>
         {{- end }}
       </p>
       {{- end }}
@@ -55,24 +51,9 @@
       {{- end }}
     </div>
   </div>
-</section>
+</main>
 
-<!-- Footer -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-label">Affiliation</div>
-      <p class="foot-callout">
-        Sam Ryan also serves as Executive Director of <strong>The Birthmark Standard Foundation</strong>, a nonprofit developing photo authentication standards using camera sensor fingerprints. <a href="https://birthmarkstandard.org">birthmarkstandard.org →</a>
-      </p>
-      <div class="foot-meta">
-        Novel Systems<br>
-        Engineering LLC<br>
-        <span style="color: var(--ink-4);">© 2026</span>
-      </div>
-    </div>
-  </div>
-</footer>
+{{ partial "footer.html" . }}
 
 </body>
 </html>
