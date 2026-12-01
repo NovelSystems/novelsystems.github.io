@@ -56,10 +56,10 @@ The custom domain (`novelsystems.me`) is configured via `static/CNAME`.
 | File | Used by |
 |---|---|
 | `static/images/novel_systems_logo.png` | Full-resolution master (transparent PNG, cropped to the mark) |
-| `static/images/novel_systems_mark.png` | Header mark in `layouts/partials/header.html` (96px tall, displayed at 32px for high-DPI screens) |
+| `static/images/logo_teal.png` | Header logo in `layouts/partials/header.html` (displayed at 30px tall) |
 | `static/favicon.ico` | Browser tab icon (16px + 32px), linked from both page layouts |
 
-To change the logo, replace the master, regenerate the header mark at 96px tall, and replace `favicon.ico`.
+To change the header logo, replace `static/images/logo_teal.png`. To change the favicon, replace `favicon.ico`.
 
 ### Diagrams
 

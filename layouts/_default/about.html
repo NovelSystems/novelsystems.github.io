@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ partial "head.html" . }}
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+{{ partial "header.html" . }}
+
+<main class="page">
+  <div class="page-col">
+    <a href="/" class="back-link">← Index</a>
+    <div class="page-label">Founder</div>
+    <h1 class="page-title">{{ .Params.name }}.</h1>
+
+    <div class="profile">
+      <img class="founder-photo" src="{{ .Params.portrait }}" alt="{{ .Params.name }}" width="200" height="240">
+      <div class="profile-text">
+        <div class="founder-role">{{ .Params.role }}</div>
+        <div class="prose">
+          {{ .Content }}
+        </div>
+        <p class="page-note">{{ delimit .Params.aside "<br>" | safeHTML }}</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+{{ partial "footer.html" . }}
+
+</body>
+</html>

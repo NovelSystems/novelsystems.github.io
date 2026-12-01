@@ -2,9 +2,6 @@
 title: "DDR"
 expansion: "Differential Depolarization Response"
 tagline: "DDR classifies targets by material composition. Shape and motion are not factors."
-image: "/images/ddr_laser.jpg"
-fig: "Folio 2 — DDR"
-figCaption: "Polarized SWIR Return · 1550 nm"
 tags: ["Sensor · SWIR LiDAR", "Polarimetric · 2026", "Utility · Pending"]
 status:
   - label: "IP Status"
