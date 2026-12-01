@@ -12,7 +12,7 @@
 {{ partial "header.html" . }}
 
 {{- /* Entries come from data/research.yaml. Unknown type or status values fail the build. */ -}}
-{{- $entries := site.Data.research.entries }}
+{{- $entries := hugo.Data.research.entries }}
 {{- $groups := slice
   (dict "type" "paper" "label" "Papers")
   (dict "type" "preprint" "label" "Preprints")
