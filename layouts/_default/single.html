@@ -16,8 +16,8 @@
 <div class="detail-plate">
   <img src="{{ .Params.image }}" alt="">
   <div class="plate-meta">
-    <span>{{ .Params.fig }}</span>
-    <span>{{ .Params.figCaption }}</span>
+    {{ with .Params.fig }}<span>{{ . }}</span>{{ end }}
+    {{ with .Params.figCaption }}<span>{{ . }}</span>{{ end }}
   </div>
 </div>
 
@@ -36,15 +36,15 @@
         </div>
         {{ end }}
       </div>
-      <div class="codex-margin-note">{{ .Params.marginNote }}</div>
+      {{ with .Params.marginNote }}<div class="codex-margin-note">{{ . }}</div>{{ end }}
     </div>
 
     <!-- Center: content -->
     <div class="codex-body">
       <div class="codex-header">
         <h1 class="codex-title">{{ .Title }}</h1>
-        <div class="expansion">{{ .Params.expansion }}</div>
-        <p class="abstract">{{ .Params.tagline }}</p>
+        {{ with .Params.expansion }}<div class="expansion">{{ . }}</div>{{ end }}
+        {{ with .Params.tagline }}<p class="abstract">{{ . }}</p>{{ end }}
       </div>
       <div class="codex-content">
         {{ .Content }}

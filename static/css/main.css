@@ -503,3 +503,17 @@ footer {
   .codex-title { font-size: 48px; }
 
 }
+
+/* ── Body links in codex content (DEF repo, Research list) ── */
+.codex-content a {
+  color: var(--olive-deep);
+  border-bottom: 1px solid var(--olive-deep);
+  padding-bottom: 1px;
+}
+
+/* ── Mobile: founder block and section heads stack ── */
+@media (max-width: 480px) {
+  .founder { grid-template-columns: 1fr; gap: 24px; }
+  .portrait { width: 100%; max-width: 220px; }
+  .section-head { grid-template-columns: 1fr; gap: 8px; }
+}

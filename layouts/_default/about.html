@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ partial "head.html" . }}
+<link rel="stylesheet" href="/css/main.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+{{ partial "header.html" . }}
+
+<!-- Founder -->
+<section class="section" id="founder">
+  <div class="wrap">
+    <a href="/" class="back-link">← Index</a>
+    <div class="section-head">
+      <div class="section-num">Founder</div>
+      <h2 class="section-title">{{ .Params.name }}.</h2>
+    </div>
+
+    <div class="founder">
+      <div class="about-aside">
+        {{ delimit .Params.aside "<br>" | safeHTML }}
+      </div>
+      <div class="portrait">
+        <img src="{{ .Params.portrait }}" alt="{{ .Params.name }}">
+      </div>
+      <div class="founder-text">
+        <h3 class="name">{{ .Params.name }}</h3>
+        <div class="role">{{ .Params.role }}</div>
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-label">Affiliation</div>
+      <p class="foot-callout">
+        Sam Ryan also serves as Executive Director of <strong>The Birthmark Standard Foundation</strong>, a nonprofit developing photo authentication standards using camera sensor fingerprints. <a href="https://birthmarkstandard.org">birthmarkstandard.org →</a>
+      </p>
+      <div class="foot-meta">
+        Novel Systems<br>
+        Engineering LLC<br>
+        <span style="color: var(--ink-4);">© 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

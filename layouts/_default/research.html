@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ partial "head.html" . }}
+<link rel="stylesheet" href="/css/main.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+
+{{ partial "header.html" . }}
+
+{{- /* Entries come from data/research.yaml. Unknown type or status values fail the build. */ -}}
+{{- $entries := site.Data.research.entries }}
+{{- $groups := slice
+  (dict "type" "paper" "label" "Papers")
+  (dict "type" "preprint" "label" "Preprints")
+  (dict "type" "patent" "label" "Patents")
+  (dict "type" "repo" "label" "Repositories") }}
+{{- $statuses := slice "published" "pending" "in preparation" }}
+{{- range $entries }}
+  {{- if not .title }}{{ errorf "data/research.yaml: entry is missing a title" }}{{ end }}
+  {{- if not (in (slice "paper" "preprint" "patent" "repo") .type) }}{{ errorf "data/research.yaml: %q has unknown type %q" .title .type }}{{ end }}
+  {{- if not (in $statuses .status) }}{{ errorf "data/research.yaml: %q has unknown status %q" .title .status }}{{ end }}
+{{- end }}
+
+<!-- Research -->
+<section class="section" id="research">
+  <div class="wrap">
+    <a href="/" class="back-link">← Index</a>
+    <div class="section-head">
+      <div class="section-num">{{ .Title }}</div>
+      <h2 class="section-title">{{ .Title }}.</h2>
+    </div>
+
+    <div class="codex-content">
+      {{- range $groups }}
+      {{- $label := .label }}
+      {{- with where $entries "type" .type }}
+      <h2>{{ $label }}</h2>
+      {{- range . }}
+      <p>
+        {{- with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .url }}</a>{{ end }}
+        <br><span class="proj-tag">{{ .status }}</span>
+        {{- with .date }}
+          {{- $d := cond (eq (len .) 7) (printf "%s-01" .) . }}
+          {{- $fmt := cond (eq (len .) 7) "January 2006" "January 2, 2006" }}
+        <span class="proj-tag">{{ (time.AsTime $d).Format $fmt }}</span>
+        {{- end }}
+      </p>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-label">Affiliation</div>
+      <p class="foot-callout">
+        Sam Ryan also serves as Executive Director of <strong>The Birthmark Standard Foundation</strong>, a nonprofit developing photo authentication standards using camera sensor fingerprints. <a href="https://birthmarkstandard.org">birthmarkstandard.org →</a>
+      </p>
+      <div class="foot-meta">
+        Novel Systems<br>
+        Engineering LLC<br>
+        <span style="color: var(--ink-4);">© 2026</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
