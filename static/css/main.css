@@ -273,7 +273,6 @@ nav.nav a,
   margin-top: 32px;
 }
 .profile-text { flex: 1 1 320px; min-width: 0; }
-.profile-name { font-size: 28px; line-height: 1.15; margin: 0 0 6px; }
 
 /* Markdown body text */
 .prose h2 { font-size: 28px; line-height: 1.2; margin: 48px 0 12px; }

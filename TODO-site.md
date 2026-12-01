@@ -45,11 +45,6 @@ Old text can be recovered with `git show HEAD:content/candor.md` and `git show H
 - **Mockup placeholder replaced.** The mockup's "[Headshot placeholder]" box is replaced by `static/images/sam_ryan_headshot.jpg`.
 - **Repository line is now a link.** In the mockup, the Home DEF repository line was plain text. On the site it links to the repository URL. The text is unchanged.
 - **DDR page needs a content update.** The `/ddr/` page copy still describes the older applications (drone detection, radar augmentation, maritime search and rescue). The new Home DDR block describes radar cueing. The page copy was not changed.
-- **Numerals in mockup copy.** The Home founder text from the mockup says "seven industries over fifteen years". The About page has the same words. Both were kept as written. Change them to "7 industries over 15 years" if the numerals rule should apply.
-- **About page repeats the name.** The About page shows "Samuel C. Ryan." as the page heading and "Samuel C. Ryan" again above the role. Both come from the earlier layout. Copy was not changed.
-- **Unused front matter.** `content/ddr.md` still has `figCaption` ("Polarized SWIR Return · 1550 nm"). It was the caption for the removed header image. No layout reads it.
-- **Folio labels.** "Folio 2 · DEF Arbitration" and "Folio 3 · DDR" now show as a small label above each page title. They were the header image captions. Decide whether to keep them.
-- **README is further out of date.** It lists `novel_systems_mark.png` as the header logo. The header now uses `logo_teal.png`.
 
 ## 7. Unused static files (not deleted)
 

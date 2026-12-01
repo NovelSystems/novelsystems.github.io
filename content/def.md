@@ -2,7 +2,6 @@
 title: "DEF Arbitration"
 aliases: ["/candor/"]
 tagline: "DEF Arbitration is a prompt-level skill that reduces sycophancy."
-fig: "Folio 2 · DEF Arbitration"
 status:
   - label: "License"
     value: "MIT"
